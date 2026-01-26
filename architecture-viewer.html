@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Tenant Payroll System - Architecture</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+
+        .mermaid {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .feature-card h3 {
+            color: white;
+            margin-top: 0;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .tech-badge {
+            background: #e0e7ff;
+            color: #667eea;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .country-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .highlight-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        .info-box {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 10px 20px;
+            background: #e0e7ff;
+            color: #667eea;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .nav-tab:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .container {
+                padding: 10px;
+            }
+
+            .section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Multi-Tenant Payroll System</h1>
+            <p class="subtitle">Cloud-Based SaaS Architecture for India, UAE, and Singapore</p>
+        </header>
+
+        <div class="section">
+            <h2>System Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>Multi-Tenant</h3>
+                    <p>Complete data isolation with Row-Level Security (RLS) ensuring each tenant's data is secure and separate.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Multi-Language</h3>
+                    <p>English and Arabic support with full RTL (Right-to-Left) rendering capabilities.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Multi-Currency</h3>
+                    <p>Support for INR, AED, and SGD with proper formatting and exchange rate handling.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Microservices</h3>
+                    <p>Modular architecture with 12+ specialized microservices for scalability and maintainability.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Country-Specific</h3>
+                    <p>Dedicated payroll engines for India, UAE, and Singapore with local compliance.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Cloud-Native</h3>
+                    <p>Built for the cloud with containerization, auto-scaling, and high availability.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>High-Level System Architecture</h2>
+            <div class="info-box">
+                <strong>Architecture Pattern:</strong> Microservices with API Gateway
+            </div>
+            <div class="mermaid">
+graph TB
+    subgraph "Client Layer"
+        WEB[React Web App]
+        MOBILE[Mobile App - Future]
+    end
+
+    subgraph "API Gateway Layer"
+        GATEWAY[API Gateway / Load Balancer]
+        AUTH[Auth Service]
+    end
+
+    subgraph "Microservices Layer"
+        TENANT[Tenant Management Service]
+        USER[User Management Service]
+        PAYROLL[Payroll Orchestration Service]
+        INDIA[India Payroll Engine]
+        UAE[UAE Payroll Engine]
+        SINGAPORE[Singapore Payroll Engine]
+        EMPLOYEE[Employee Service]
+        ATTENDANCE[Attendance Service]
+        LEAVE[Leave Management Service]
+        REPORT[Reporting Service]
+        NOTIFY[Notification Service]
+        AUDIT[Audit Service]
+    end
+
+    subgraph "Data Layer"
+        DB[(Supabase PostgreSQL)]
+        CACHE[(Redis Cache)]
+        STORAGE[File Storage]
+    end
+
+    subgraph "Integration Layer"
+        PAYMENT[Payment Gateway]
+        EMAIL[Email Service]
+        SMS[SMS Service]
+        GOV_INDIA[India Govt APIs]
+        GOV_UAE[UAE Govt APIs]
+        GOV_SG[Singapore Govt APIs]
+    end
+
+    WEB --> GATEWAY
+    MOBILE --> GATEWAY
+    GATEWAY --> AUTH
+    AUTH --> DB
+
+    GATEWAY --> TENANT
+    GATEWAY --> USER
+    GATEWAY --> PAYROLL
+    GATEWAY --> EMPLOYEE
+    GATEWAY --> ATTENDANCE
+
+    PAYROLL --> INDIA
+    PAYROLL --> UAE
+    PAYROLL --> SINGAPORE
+
+    TENANT --> DB
+    USER --> DB
+    PAYROLL --> DB
+    EMPLOYEE --> DB
+
+    PAYROLL --> CACHE
+    PAYROLL --> NOTIFY
+    NOTIFY --> EMAIL
+    NOTIFY --> SMS
+
+    INDIA --> GOV_INDIA
+    UAE --> GOV_UAE
+    SINGAPORE --> GOV_SG
+
+    style WEB fill:#4a90e2
+    style GATEWAY fill:#e74c3c
+    style PAYROLL fill:#2ecc71
+    style DB fill:#9b59b6
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Multi-Tenant Architecture</h2>
+            <div class="highlight-box">
+                <strong>Strategy:</strong> Single Database with Row-Level Security (RLS)<br>
+                <strong>Benefit:</strong> Cost-effective, easier maintenance, centralized backups
+            </div>
+            <div class="mermaid">
+graph LR
+    subgraph "Tenant A - India"
+        A_USERS[Users]
+        A_DATA[Tenant Data]
+    end
+
+    subgraph "Tenant B - UAE"
+        B_USERS[Users]
+        B_DATA[Tenant Data]
+    end
+
+    subgraph "Tenant C - Singapore"
+        C_USERS[Users]
+        C_DATA[Tenant Data]
+    end
+
+    subgraph "Shared Database"
+        RLS[Row-Level Security]
+        SCHEMA[Shared Schema]
+    end
+
+    A_USERS --> RLS
+    B_USERS --> RLS
+    C_USERS --> RLS
+
+    RLS --> SCHEMA
+
+    A_DATA --> SCHEMA
+    B_DATA --> SCHEMA
+    C_DATA --> SCHEMA
+
+    style RLS fill:#e74c3c
+    style SCHEMA fill:#9b59b6
+            </div>
+            <h3>Security Measures</h3>
+            <ul>
+                <li>Every table includes <code>tenant_id</code> column</li>
+                <li>RLS policies enforce automatic tenant isolation</li>
+                <li>JWT tokens contain tenant context</li>
+                <li>Database indexes on <code>tenant_id</code> for performance</li>
+                <li>Application-level validation as defense-in-depth</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Country-Specific Payroll Engines</h2>
+            <div class="mermaid">
+graph TB
+    ORCHESTRATOR[Payroll Orchestration Service]
+
+    subgraph "India Payroll Engine"
+        IN_BASIC[Basic Salary]
+        IN_TAX[TDS - Income Tax]
+        IN_PF[EPF - Provident Fund]
+        IN_ESIC[ESIC]
+        IN_PT[Professional Tax]
+        IN_GRATUITY[Gratuity]
+    end
+
+    subgraph "UAE Payroll Engine"
+        UAE_BASIC[Basic + Allowances]
+        UAE_GRATUITY[End of Service Gratuity]
+        UAE_WPS[WPS Integration]
+        UAE_LEAVE[Leave Salary]
+    end
+
+    subgraph "Singapore Payroll Engine"
+        SG_BASIC[Basic Salary]
+        SG_CPF[CPF Contributions]
+        SG_SDL[Skills Development Levy]
+        SG_FWL[Foreign Worker Levy]
+        SG_TAX[Income Tax]
+    end
+
+    ORCHESTRATOR --> IN_BASIC
+    ORCHESTRATOR --> UAE_BASIC
+    ORCHESTRATOR --> SG_BASIC
+
+    IN_BASIC --> IN_TAX
+    IN_TAX --> IN_PF
+    IN_PF --> IN_ESIC
+
+    UAE_BASIC --> UAE_GRATUITY
+    UAE_GRATUITY --> UAE_WPS
+
+    SG_BASIC --> SG_CPF
+    SG_CPF --> SG_SDL
+
+    style ORCHESTRATOR fill:#2ecc71
+            </div>
+
+            <div class="country-section">
+                <h3>India Payroll Rules</h3>
+                <ul>
+                    <li><strong>EPF:</strong> 12% employee + 12% employer contribution</li>
+                    <li><strong>ESIC:</strong> 0.75% employee + 3.25% employer (salary up to ₹21,000)</li>
+                    <li><strong>Professional Tax:</strong> State-specific (up to ₹2,500/year)</li>
+                    <li><strong>TDS:</strong> Based on income tax slabs</li>
+                    <li><strong>Gratuity:</strong> 4.81% of basic after 5 years of service</li>
+                    <li><strong>Compliance:</strong> Form 16, EPF returns, ESIC returns</li>
+                </ul>
+            </div>
+
+            <div class="country-section">
+                <h3>UAE (Dubai) Payroll Rules</h3>
+                <ul>
+                    <li><strong>No Income Tax:</strong> Tax-free employment</li>
+                    <li><strong>No Social Security:</strong> No mandatory deductions</li>
+                    <li><strong>WPS Mandatory:</strong> Wage Protection System compliance required</li>
+                    <li><strong>End of Service Gratuity:</strong>
+                        <ul>
+                            <li>21 days salary per year for first 5 years</li>
+                            <li>30 days salary per year after 5 years</li>
+                            <li>Capped at 2 years salary</li>
+                        </ul>
+                    </li>
+                    <li><strong>Leave Salary:</strong> Encashable upon termination</li>
+                    <li><strong>Overtime:</strong> 125% normal hours, 150% night/weekend</li>
+                </ul>
+            </div>
+
+            <div class="country-section">
+                <h3>Singapore Payroll Rules</h3>
+                <ul>
+                    <li><strong>CPF:</strong> Age-based contributions (employee up to 20%, employer up to 17%)</li>
+                    <li><strong>SDL:</strong> Skills Development Levy - 0.25% or S$2 (whichever higher)</li>
+                    <li><strong>Foreign Worker Levy:</strong> Industry and skill-based</li>
+                    <li><strong>Income Tax:</strong> Progressive tax rates</li>
+                    <li><strong>AWS:</strong> Annual Wage Supplement (13th month bonus)</li>
+                    <li><strong>Compliance:</strong> CPF submissions, IR8A forms</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Payroll Processing Flow</h2>
+            <div class="mermaid">
+sequenceDiagram
+    participant Admin
+    participant API
+    participant PayrollService
+    participant CountryEngine
+    participant Database
+    participant Notification
+
+    Admin->>API: Initiate Payroll Run
+    API->>PayrollService: Process Request
+    PayrollService->>Database: Fetch Employees
+    Database-->>PayrollService: Employee Data
+    PayrollService->>CountryEngine: Calculate Salaries
+    CountryEngine->>CountryEngine: Apply Tax Rules
+    CountryEngine->>CountryEngine: Calculate Deductions
+    CountryEngine-->>PayrollService: Salary Breakdown
+    PayrollService->>Database: Save Records
+    PayrollService->>Notification: Send Payslips
+    Notification-->>Admin: Email Notifications
+    PayrollService-->>API: Success Response
+    API-->>Admin: Payroll Completed
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Technology Stack</h2>
+
+            <h3>Frontend</h3>
+            <div class="tech-stack">
+                <span class="tech-badge">React 18+</span>
+                <span class="tech-badge">TypeScript</span>
+                <span class="tech-badge">Redux Toolkit</span>
+                <span class="tech-badge">Material-UI</span>
+                <span class="tech-badge">React Hook Form</span>
+                <span class="tech-badge">i18next (i18n)</span>
+                <span class="tech-badge">Axios</span>
+                <span class="tech-badge">Recharts</span>
+            </div>
+
+            <h3>Backend</h3>
+            <div class="tech-stack">
+                <span class="tech-badge">Node.js 20 LTS</span>
+                <span class="tech-badge">Express.js</span>
+                <span class="tech-badge">TypeScript</span>
+                <span class="tech-badge">Supabase Auth</span>
+                <span class="tech-badge">Zod Validation</span>
+                <span class="tech-badge">Bull Queue</span>
+                <span class="tech-badge">Winston Logger</span>
+                <span class="tech-badge">Jest Testing</span>
+            </div>
+
+            <h3>Database & Storage</h3>
+            <div class="tech-stack">
+                <span class="tech-badge">Supabase (PostgreSQL)</span>
+                <span class="tech-badge">Redis Cache</span>
+                <span class="tech-badge">Supabase Storage</span>
+            </div>
+
+            <h3>DevOps</h3>
+            <div class="tech-stack">
+                <span class="tech-badge">Docker</span>
+                <span class="tech-badge">GitHub Actions</span>
+                <span class="tech-badge">NGINX</span>
+                <span class="tech-badge">Prometheus</span>
+                <span class="tech-badge">Grafana</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Microservices Breakdown</h2>
+
+            <div class="country-section">
+                <h3>1. Tenant Management Service</h3>
+                <p><strong>Responsibilities:</strong> Tenant onboarding, subscription management, configuration, feature flags</p>
+                <p><strong>Database:</strong> tenants, tenant_settings, subscriptions</p>
+            </div>
+
+            <div class="country-section">
+                <h3>2. User Management Service</h3>
+                <p><strong>Responsibilities:</strong> Authentication, authorization, RBAC, user profiles</p>
+                <p><strong>Integration:</strong> Supabase Auth</p>
+            </div>
+
+            <div class="country-section">
+                <h3>3. Employee Service</h3>
+                <p><strong>Responsibilities:</strong> Employee CRUD, departments, designations, documents</p>
+                <p><strong>Database:</strong> employees, departments, designations</p>
+            </div>
+
+            <div class="country-section">
+                <h3>4. Payroll Orchestration Service</h3>
+                <p><strong>Responsibilities:</strong> Coordinate payroll runs, route to country engines, aggregate results</p>
+                <p><strong>Database:</strong> payroll_runs, payroll_records</p>
+            </div>
+
+            <div class="country-section">
+                <h3>5-7. Country Payroll Engines (India, UAE, Singapore)</h3>
+                <p><strong>Responsibilities:</strong> Country-specific calculations, tax rules, compliance, statutory reports</p>
+                <p><strong>Database:</strong> country_tax_rules, salary_structures</p>
+            </div>
+
+            <div class="country-section">
+                <h3>8. Attendance Service</h3>
+                <p><strong>Responsibilities:</strong> Clock in/out, attendance tracking, overtime calculations</p>
+                <p><strong>Database:</strong> attendance_records</p>
+            </div>
+
+            <div class="country-section">
+                <h3>9. Leave Management Service</h3>
+                <p><strong>Responsibilities:</strong> Leave requests, approvals, balance tracking, policy management</p>
+                <p><strong>Database:</strong> leave_requests, leave_balances</p>
+            </div>
+
+            <div class="country-section">
+                <h3>10. Reporting Service</h3>
+                <p><strong>Responsibilities:</strong> Generate reports, analytics, export to Excel/PDF</p>
+                <p><strong>Libraries:</strong> ExcelJS, PDFKit</p>
+            </div>
+
+            <div class="country-section">
+                <h3>11. Notification Service</h3>
+                <p><strong>Responsibilities:</strong> Email, SMS, push notifications, payslip distribution</p>
+                <p><strong>Integrations:</strong> SendGrid, Twilio</p>
+            </div>
+
+            <div class="country-section">
+                <h3>12. Audit Service</h3>
+                <p><strong>Responsibilities:</strong> Activity logging, compliance tracking, security events</p>
+                <p><strong>Database:</strong> audit_logs</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Database Schema Highlights</h2>
+
+            <h3>Core Tables</h3>
+            <ul>
+                <li><strong>tenants:</strong> Multi-tenant root table with country, currency, language settings</li>
+                <li><strong>users:</strong> User authentication and roles (linked to Supabase Auth)</li>
+                <li><strong>employees:</strong> Employee master data with country-specific fields</li>
+                <li><strong>salary_structures:</strong> Employee salary components with effective dates</li>
+                <li><strong>payroll_runs:</strong> Monthly payroll batch processing records</li>
+                <li><strong>payroll_records:</strong> Individual employee payroll calculations</li>
+                <li><strong>attendance_records:</strong> Daily attendance tracking</li>
+                <li><strong>leave_requests:</strong> Leave applications and approvals</li>
+                <li><strong>country_tax_rules:</strong> Country-specific tax and compliance rules</li>
+                <li><strong>audit_logs:</strong> Complete audit trail for compliance</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>RLS Implementation:</strong> Every table has <code>tenant_id</code> with RLS policies ensuring complete data isolation between tenants.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Security Architecture</h2>
+
+            <h3>Multi-Tenant Security</h3>
+            <ul>
+                <li><strong>Data Isolation:</strong> Row-Level Security (RLS) in Supabase PostgreSQL</li>
+                <li><strong>Authentication:</strong> JWT-based with Supabase Auth</li>
+                <li><strong>Authorization:</strong> Role-Based Access Control (RBAC)</li>
+                <li><strong>API Security:</strong> Rate limiting, request validation, CORS</li>
+                <li><strong>Encryption:</strong> TLS in transit, encryption at rest</li>
+                <li><strong>Audit Trail:</strong> Immutable logs for all critical operations</li>
+            </ul>
+
+            <div class="info-box">
+                <strong>JWT Token Structure:</strong><br>
+                Payload includes: <code>user_id</code>, <code>tenant_id</code>, <code>roles</code>, <code>country</code><br>
+                This ensures every API request is automatically scoped to the correct tenant.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Deployment Options</h2>
+
+            <h3>Option 1: AWS (Production Ready)</h3>
+            <ul>
+                <li>EC2/ECS for microservices</li>
+                <li>RDS for Supabase (PostgreSQL)</li>
+                <li>ElastiCache for Redis</li>
+                <li>S3 for file storage</li>
+                <li>CloudFront CDN</li>
+                <li>Application Load Balancer</li>
+            </ul>
+
+            <h3>Option 2: Vercel + Supabase Cloud (Quick Start)</h3>
+            <ul>
+                <li>Frontend: Vercel</li>
+                <li>Backend: Vercel Serverless Functions</li>
+                <li>Database: Supabase Cloud</li>
+                <li>Cost-effective for MVP</li>
+            </ul>
+
+            <h3>Option 3: Docker Compose (Self-Hosted)</h3>
+            <ul>
+                <li>All services in Docker containers</li>
+                <li>NGINX reverse proxy</li>
+                <li>Supabase self-hosted</li>
+                <li>Full control, suitable for on-premise</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Development Roadmap</h2>
+
+            <div class="country-section">
+                <h3>Phase 1: Foundation (Weeks 1-4)</h3>
+                <p>Infrastructure, database, authentication, tenant management, basic employee module</p>
+            </div>
+
+            <div class="country-section">
+                <h3>Phase 2: Core Payroll (Weeks 5-8)</h3>
+                <p>Payroll orchestration, India payroll engine, salary calculations, payslip generation</p>
+            </div>
+
+            <div class="country-section">
+                <h3>Phase 3: Multi-Country (Weeks 9-12)</h3>
+                <p>UAE and Singapore payroll engines, multi-currency support, country compliance</p>
+            </div>
+
+            <div class="country-section">
+                <h3>Phase 4: Advanced Features (Weeks 13-16)</h3>
+                <p>Attendance integration, leave management, advanced reporting, analytics</p>
+            </div>
+
+            <div class="country-section">
+                <h3>Phase 5: Integrations (Weeks 17-20)</h3>
+                <p>Payment gateways, government APIs, notifications, third-party integrations</p>
+            </div>
+
+            <div class="country-section">
+                <h3>Phase 6: Launch Prep (Weeks 21-24)</h3>
+                <p>Security audit, performance optimization, load testing, documentation, training</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Key Benefits</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>Scalability</h3>
+                    <p>Microservices architecture allows independent scaling of components based on load.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Maintainability</h3>
+                    <p>Modular design enables easy updates and bug fixes without affecting entire system.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Cost-Effective</h3>
+                    <p>Shared infrastructure with RLS reduces hosting costs while maintaining security.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Compliance</h3>
+                    <p>Country-specific engines ensure local labor law and tax compliance.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Extensibility</h3>
+                    <p>Easy to add new countries, features, or integrations without major refactoring.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Security</h3>
+                    <p>Multi-layered security with RLS, JWT, encryption, and comprehensive audit trails.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" style="text-align: center; padding: 40px;">
+            <h2 style="margin-bottom: 20px;">Architecture Documentation</h2>
+            <p style="font-size: 1.1em; color: #666; margin-bottom: 20px;">
+                For detailed technical specifications, refer to ARCHITECTURE.md
+            </p>
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 10px; display: inline-block;">
+                <p style="margin: 0; font-size: 1.2em; font-weight: 500;">This architecture is production-ready and designed for enterprise-scale deployment</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            themeVariables: {
+                primaryColor: '#667eea',
+                primaryTextColor: '#fff',
+                primaryBorderColor: '#764ba2',
+                lineColor: '#764ba2',
+                secondaryColor: '#e0e7ff',
+                tertiaryColor: '#f8f9fa'
+            }
+        });
+    </script>
+</body>
+</html>
